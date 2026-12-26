@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Transaction — Personal Expense Tracker (PKR)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Sidebar -->
+      <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ExpenseTracker</span>
+            <span class="brand-sub">Personal Finance</span>
+          </div>
+          <button type="button" class="sidebar-close" id="sidebar-close" aria-label="Close navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Overview</div>
+          <a href="index.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="9" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="5" rx="1.5"></rect>
+              <rect x="14" y="12" width="7" height="9" rx="1.5"></rect>
+              <rect x="3" y="16" width="7" height="5" rx="1.5"></rect>
+            </svg>
+            Dashboard
+          </a>
+          <a href="transactions.html" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 6h13M8 12h13M8 18h13"></path>
+              <path d="M3 6h.01M3 12h.01M3 18h.01"></path>
+            </svg>
+            Transactions
+          </a>
+          <a href="add-transaction.html" class="nav-link active" aria-current="page">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v8M8 12h8"></path>
+            </svg>
+            Add Transaction
+          </a>
+
+          <div class="nav-section-label">Quick Entry</div>
+          <a href="add-transaction.html?type=income" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7 17 10-10"></path>
+              <path d="M7 7h10v10"></path>
+            </svg>
+            Record Income
+          </a>
+          <a href="add-transaction.html?type=expense" class="nav-link">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m7 7 10 10"></path>
+              <path d="M17 7v10H7"></path>
+            </svg>
+            Record Expense
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="currency-badge">
+            <span class="currency-pill">PKR</span>
+            <div class="currency-info">
+              <strong>Pakistani Rupees</strong>
+              <span>Primary Currency</span>
+            </div>
+          </div>
+          <button type="button" class="sidebar-reset-btn" id="refresh-data-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            Refresh Data
+          </button>
+        </div>
+      </aside>
+
+      <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+      <!-- Main Area -->
+      <div class="main-wrapper">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open navigation">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 6h16M4 12h16M4 18h16"></path>
+              </svg>
+            </button>
+            <div class="page-heading">
+              <h1 class="page-title">Add Transaction</h1>
+              <p class="page-subtitle">Log new income or expense entries in Pakistani Rupees</p>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <span class="data-mode-pill" id="api-status-pill" title="Checking backend connection...">
+              <span class="data-mode-dot"></span>
+              <span id="api-status-label">Connecting...</span>
+            </span>
+            <span class="date-chip" id="current-date-label">—</span>
+            <a href="transactions.html" class="btn btn-secondary">
+              <span class="btn-label-full">View History</span>
+            </a>
+          </div>
+        </header>
+
+        <main class="content">
+          <section class="add-layout">
+            <!-- Dedicated Expense & Income Forms Card -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title-group">
+                  <h2 class="card-title">New Entry</h2>
+                  <p class="card-subtitle">Choose transaction type and fill in the details below</p>
+                </div>
+              </div>
+
+              <div class="card-body">
+                <!-- Segmented Switcher -->
+                <div class="type-switcher" role="tablist" aria-label="Transaction type">
+                  <button
+                    type="button"
+                    class="type-tab active"
+                    data-tab="expense"
+                    role="tab"
+                    aria-selected="true"
+                    aria-controls="expense-form"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m7 7 10 10"></path>
+                      <path d="M17 7v10H7"></path>
+                    </svg>
+                    Expense Form
+                  </button>
+                  <button
+                    type="button"
+                    class="type-tab"
+                    data-tab="income"
+                    role="tab"
+                    aria-selected="false"
+                    aria-controls="income-form"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m7 17 10-10"></path>
+                      <path d="M7 7h10v10"></path>
+                    </svg>
+                    Income Form
+                  </button>
+                </div>
+
+                <!-- Expense Form -->
+                <form id="expense-form" class="tx-form" role="tabpanel" novalidate>
+                  <div class="form-grid">
+                    <div class="form-group full">
+                      <label class="form-label" for="expense-title">
+                        Expense Title <span class="required-mark">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="expense-title"
+                        name="title"
+                        class="form-control"
+                        maxlength="80"
+                        placeholder="e.g., Monthly Groceries"
+                      />
+                      <span class="form-error" data-error-for="title"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="expense-amount">
+                        Amount (PKR) <span class="required-mark">*</span>
+                      </label>
+                      <div class="amount-input-wrap">
+                        <span class="currency-prefix">PKR</span>
+                        <input
+                          type="number"
+                          id="expense-amount"
+                          name="amount"
+                          class="form-control"
+                          min="0.01"
+                          step="any"
+                          placeholder="2500"
+                        />
+                      </div>
+                      <span class="form-error" data-error-for="amount"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="expense-category">
+                        Category <span class="required-mark">*</span>
+                      </label>
+                      <select id="expense-category" name="category" class="form-control"></select>
+                      <span class="form-error" data-error-for="category"></span>
+                    </div>
+
+                    <div class="form-group full">
+                      <label class="form-label" for="expense-date">
+                        Date <span class="required-mark">*</span>
+                      </label>
+                      <input type="date" id="expense-date" name="date" class="form-control" />
+                      <span class="form-error" data-error-for="date"></span>
+                    </div>
+
+                    <div class="form-group full">
+                      <label class="form-label" for="expense-description">Description</label>
+                      <textarea
+                        id="expense-description"
+                        name="description"
+                        class="form-control"
+                        maxlength="240"
+                        placeholder="Add details such as store name or notes (optional)"
+                      ></textarea>
+                      <span class="form-error" data-error-for="description"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    <button type="submit" class="btn btn-expense">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"></path>
+                      </svg>
+                      Add Expense
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Income Form -->
+                <form id="income-form" class="tx-form" role="tabpanel" hidden novalidate>
+                  <div class="form-grid">
+                    <div class="form-group full">
+                      <label class="form-label" for="income-title">
+                        Income Title <span class="required-mark">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        id="income-title"
+                        name="title"
+                        class="form-control"
+                        maxlength="80"
+                        placeholder="e.g., Monthly Salary or Freelance Project"
+                      />
+                      <span class="form-error" data-error-for="title"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="income-amount">
+                        Amount (PKR) <span class="required-mark">*</span>
+                      </label>
+                      <div class="amount-input-wrap">
+                        <span class="currency-prefix">PKR</span>
+                        <input
+                          type="number"
+                          id="income-amount"
+                          name="amount"
+                          class="form-control"
+                          min="0.01"
+                          step="any"
+                          placeholder="50000"
+                        />
+                      </div>
+                      <span class="form-error" data-error-for="amount"></span>
+                    </div>
+
+                    <div class="form-group">
+                      <label class="form-label" for="income-category">
+                        Category <span class="required-mark">*</span>
+                      </label>
+                      <select id="income-category" name="category" class="form-control"></select>
+                      <span class="form-error" data-error-for="category"></span>
+                    </div>
+
+                    <div class="form-group full">
+                      <label class="form-label" for="income-date">
+                        Date <span class="required-mark">*</span>
+                      </label>
+                      <input type="date" id="income-date" name="date" class="form-control" />
+                      <span class="form-error" data-error-for="date"></span>
+                    </div>
+
+                    <div class="form-group full">
+                      <label class="form-label" for="income-description">Description</label>
+                      <textarea
+                        id="income-description"
+                        name="description"
+                        class="form-control"
+                        maxlength="240"
+                        placeholder="Add client, employer, or payment notes (optional)"
+                      ></textarea>
+                      <span class="form-error" data-error-for="description"></span>
+                    </div>
+                  </div>
+
+                  <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                    <button type="submit" class="btn btn-income">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5v14M5 12h14"></path>
+                      </svg>
+                      Add Income
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- Live Financial Snapshot & Recent Entries -->
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h2 class="card-title">Live Balance Snapshot</h2>
+                    <p class="card-subtitle">Updates automatically after every entry</p>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="snapshot-row">
+                    <span>Remaining Balance</span>
+                    <strong id="snapshot-balance">PKR 0</strong>
+                  </div>
+                  <div class="snapshot-row">
+                    <span>Total Income</span>
+                    <strong id="snapshot-income" style="color:var(--income);">PKR 0</strong>
+                  </div>
+                  <div class="snapshot-row">
+                    <span>Total Expenses</span>
+                    <strong id="snapshot-expense" style="color:var(--expense);">PKR 0</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title-group">
+                    <h2 class="card-title">Latest Entries</h2>
+                    <p class="card-subtitle">Your 5 most recent transactions</p>
+                  </div>
+                  <a href="transactions.html" class="btn btn-ghost btn-sm">See All</a>
+                </div>
+                <div class="card-body no-pad">
+                  <div class="recent-list" id="add-page-recent-list"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="app-footer">
+          <span>Personal Expense Tracker — Full-Stack (ES Modules · Express · MongoDB)</span>
+          <span>Currency: Pakistani Rupees (PKR)</span>
+        </footer>
+      </div>
+    </div>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="js/transactions.js"></script>
+  </body>
+</html>

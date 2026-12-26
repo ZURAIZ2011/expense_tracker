@@ -1,0 +1,231 @@
+Expense Tracker — Complete 4-Phase Development Plan
+We'll develop this project in four major phases. Each phase will have its own tasks, technologies, files and expected output.
+
+Project: Personal Expense Tracker
+Currency: Pakistani Rupees (PKR)
+Design: Professional Dashboard
+Authentication: Not included
+Main functionality: Income, expenses, categories, transactions and financial analytics.
+Phase 1 — Frontend Development
+Phase 1 — First priority
+Technologies: HTML5, CSS3, JavaScript and Chart.js.
+
+Objective: Create a complete, professional and responsive user interface.
+1. Dashboard development
+- Create a professional dashboard layout.
+- Design a sidebar for navigation.
+- Create a top navigation bar.
+- Display total balance.
+- Display total income.
+- Display total expenses.
+- Show recent transactions.
+2. Transaction management UI
+- Create an income form.
+- Create an expense form.
+- Add transaction title and amount fields.
+- Add category selection.
+- Add date and description fields.
+- Design transaction history table.
+- Add edit and delete buttons.
+3. Categories
+Create predefined categories:
+- Food
+- Shopping
+- Transport
+- Education
+- Entertainment
+- Healthcare
+- Bills
+- Salary
+- Freelancing
+- Business
+- Other
+4. JavaScript functionality
+- Calculate total income.
+- Calculate total expenses.
+- Calculate remaining balance.
+- Add transactions dynamically.
+- Edit and delete transactions.
+- Search transactions.
+- Filter by category and transaction type.
+5. Charts and responsive design
+- Income vs expense chart.
+- Monthly expenses chart.
+- Category-wise expense pie chart.
+- Responsive desktop, tablet and mobile layouts.
+Expected result: A complete frontend that works with temporary JavaScript data.
+Phase 2 — Backend Development
+Technologies: Node.js and Express.js.
+
+Objective: Create the server and REST APIs that handle frontend requests.
+1. Backend setup
+- Initialize Node.js using npm init.
+- Install Express.js.
+- Configure the Express server.
+- Configure JSON middleware.
+- Configure CORS.
+- Set up environment variables.
+2. API development
+HTTP Method	API endpoint	Function
+POST	/api/transactions	Create transaction
+GET	/api/transactions	Get all transactions
+GET	/api/transactions/:id	Get single transaction
+PUT	/api/transactions/:id	Update transaction
+DELETE	/api/transactions/:id	Delete transaction
+GET	/api/transactions/summary	Financial summary
+GET	/api/transactions/analytics	Chart information
+3. Backend logic
+- Create routes.
+- Create controllers.
+- Handle incoming requests.
+- Validate transaction information.
+- Handle errors.
+- Return JSON responses.
+Expected result: A working backend with REST APIs, initially testable independently of the frontend.
+Phase 3 — Database Development
+Technologies: MongoDB and Mongoose.
+
+Objective: Store transactions permanently and manage database operations.
+1. Database setup
+- Create a MongoDB database.
+- Configure MongoDB connection.
+- Connect Node.js with MongoDB using Mongoose.
+- Create the transaction collection.
+2. Mongoose schema
+Our transaction document will contain:
+Field	Type	Example
+title	String	Grocery
+amount	Number	2500
+type	String	expense
+category	String	Food
+description	String	Monthly groceries
+date	Date	2026-12-25
+createdAt	Date	Automatically generated
+updatedAt	Date	Automatically generated
+3. Database operations
+- Insert transactions.
+- Retrieve all transactions.
+- Retrieve a specific transaction.
+- Update existing transactions.
+- Delete transactions.
+- Retrieve financial summaries.
+- Aggregate monthly and category-wise expenses.
+4. Database validation
+- Amount must be positive.
+- Title is required.
+- Type must be income or expense.
+- Category must be valid.
+- Date must be valid.
+Expected result: A properly structured MongoDB database connected to the backend.
+Phase 4 — Frontend and Backend Integration & Testing
+Technologies: HTML, CSS, JavaScript, Node.js, Express.js, MongoDB and Mongoose.
+
+Objective: Connect everything and make the application fully functional.
+1. Frontend and backend connection
+- Configure the API base URL.
+- Use JavaScript Fetch API.
+- Send form information to Express.
+- Receive JSON responses.
+- Display database transactions.
+2. Complete functionality
+- Add transactions to MongoDB.
+- Retrieve transactions from MongoDB.
+- Edit existing transactions.
+- Delete transactions.
+- Update dashboard calculations.
+- Connect charts to real database information.
+- Make search and filters work with database records.
+3. Testing
+- Test all CRUD operations.
+- Test invalid form submissions.
+- Test incorrect amounts.
+- Test transaction calculations.
+- Test charts and analytics.
+- Test responsive layouts.
+- Fix errors and bugs.
+Expected result: A complete full-stack Expense Tracker application.
+5. Complete Root Folder Structure
+This is the folder structure we'll follow throughout the project.
+expense-tracker/
+
+ frontend/
+Phase 1
+
+ index.html
+
+ transactions.html
+
+ add-transaction.html
+
+ css/
+
+ style.css
+
+ responsive.css
+
+
+ js/
+
+ dashboard.js
+
+ transactions.js
+
+ api.js
+
+ charts.js
+
+
+
+ backend/
+Phases 2–3
+
+ config/
+
+ db.js
+
+
+ models/
+
+ Transaction.js
+
+
+ controllers/
+
+ transactionController.js
+
+
+ routes/
+
+ transactionRoutes.js
+
+
+ middleware/
+
+ errorMiddleware.js
+
+
+ server.js
+
+ package.json
+
+
+ .env
+
+Database configuration
+
+ .gitignore
+
+ README.md
+
+
+
+Important folder decisions:
+- frontend/ contains all website files.
+- backend/ contains all server-side files.
+- models/ defines MongoDB document structures.
+- controllers/ contains backend business logic.
+- routes/ defines API endpoints.
+- config/ contains database configuration.
+- .env stores sensitive configuration such as the MongoDB connection string.
+- .gitignore prevents sensitive files and node_modules from being committed.
+We'll keep a single backend package.json and use the root folder to organize the frontend and backend.
