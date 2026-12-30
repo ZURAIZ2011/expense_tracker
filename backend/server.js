@@ -50,9 +50,14 @@ app.get('/api/health', (req, res) => {
 // Transaction API routes
 app.use('/api/transactions', transactionRoutes);
 
+// Serve frontend files
+const frontendPath = path.resolve(__dirname, '../frontend');
+app.use(express.static(frontendPath));
+
 // 404 & global error handling middleware
 app.use(notFound);
 app.use(errorHandler);
+
 
 // Start server after MongoDB connection succeeds
 async function startServer() {
