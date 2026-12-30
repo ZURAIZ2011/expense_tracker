@@ -46,13 +46,8 @@ npm run dev
 ```
 Verify the server and database connection at `http://localhost:5000/api/health`.
 
-### 3. Start the Frontend
-ES modules must be served over HTTP (not opened directly via `file://`):
-```powershell
-cd expense-tracker\frontend
-npx serve .
-```
-Or open `frontend/index.html` with **VS Code Live Server**.
+### 3. Open the Frontend
+The backend serves the frontend, so open `http://localhost:5000/`. When deploying, build from the repository root (not `backend/`) so `frontend/` is included.
 
 ## REST API Reference
 
