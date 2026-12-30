@@ -6,7 +6,7 @@
  * operations now flow through the REST API endpoints.
  */
 
-export const API_BASE_URL = globalThis.__API_BASE_URL__ || 'http://localhost:5000/api';
+export const API_BASE_URL = globalThis.__API_BASE_URL__ || '/api';
 
 /**
  * Exact predefined categories from plan.txt
